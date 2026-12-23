@@ -1,0 +1,20 @@
+@prefix d: <https://example.org/trace-demo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+d:Contract a owl:Class .
+d:Supplier a owl:Class .
+d:Milestone a owl:Class .
+d:Item a owl:Class .
+d:Reservation a owl:Class .
+d:Record a owl:Class .
+d:AWARDED_TO a owl:ObjectProperty ; rdfs:domain d:Contract ; rdfs:range d:Supplier .
+d:COVERS a owl:ObjectProperty ; rdfs:domain d:Contract ; rdfs:range d:Milestone .
+d:USES a owl:ObjectProperty ; rdfs:domain d:Milestone ; rdfs:range d:Item .
+d:SUPPORTS a owl:ObjectProperty ; rdfs:domain d:Item ; rdfs:range d:Reservation .
+d:RESEARCH_ONLY a owl:ObjectProperty ; rdfs:domain d:Supplier ; rdfs:range d:Record .
+d:ItemShape a sh:NodeShape ; sh:targetClass d:Item ;
+ sh:property [ sh:path d:valid ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+d:SupplierShape a sh:NodeShape ; sh:targetClass d:Supplier ;
+ sh:property [ sh:path d:verified ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .

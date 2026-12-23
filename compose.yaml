@@ -1,0 +1,16 @@
+services:
+  graph:
+    image: neo4j:5.26-community
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${GRAPH_PASSWORD:?Set GRAPH_PASSWORD first}
+      GRAPH_PASSWORD: ${GRAPH_PASSWORD}
+    volumes:
+      - ./docs/example.cypher:/demo/example.cypher:ro
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$$GRAPH_PASSWORD\" 'RETURN 1' > /dev/null"]
+      interval: 5s
+      timeout: 8s
+      retries: 30

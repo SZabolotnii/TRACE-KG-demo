@@ -1,0 +1,4 @@
+scenario,contract,supplier,verified,milestone,item,valid,balance,amount,research
+0,C-104,S-17,true,M-8,BOQ-3,false,100,60,R-2
+1,C-104,Alias 17,false,M-8,BOQ-4,true,100,60,
+2,C-104,S-17,true,M-8,BOQ-4,true,100,60,R-2
