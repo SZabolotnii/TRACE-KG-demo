@@ -12,9 +12,7 @@ SET r.amount = 60
 MERGE (c)-[:AWARDED_TO]->(s)
 MERGE (c)-[:COVERS]->(m)
 MERGE (m)-[:USES]->(b)
-MERGE (b)-[:SUPPORTS]->(r)
-MERGE (t:DemoRecord {scenario: 0}) SET t.id = "R-2"
-MERGE (s)-[:RESEARCH_ONLY]->(t);
+MERGE (b)-[:SUPPORTS]->(r);
 MERGE (c:DemoContract {scenario: 1})
 SET c.id = "C-104", c.balance = 100
 MERGE (s:DemoSupplier {scenario: 1})
@@ -42,9 +40,7 @@ SET r.amount = 60
 MERGE (c)-[:AWARDED_TO]->(s)
 MERGE (c)-[:COVERS]->(m)
 MERGE (m)-[:USES]->(b)
-MERGE (b)-[:SUPPORTS]->(r)
-MERGE (t:DemoRecord {scenario: 2}) SET t.id = "R-2"
-MERGE (s)-[:RESEARCH_ONLY]->(t);
+MERGE (b)-[:SUPPORTS]->(r);
 
 MATCH (c:DemoContract)-[:AWARDED_TO]->(s), (c)-[:COVERS]->(m)-[:USES]->(b)-[:SUPPORTS]->(r)
 RETURN c.scenario, s.id, b.id,

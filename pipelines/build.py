@@ -17,8 +17,6 @@ def build():
     for row in rows:
         if any(not re.fullmatch(r'[A-Za-z0-9 -]+',row[k]) for k in ['contract','supplier','milestone','item']):
             raise ValueError('Invalid or missing identifier')
-        if row['research'] and not re.fullmatch(r'R-[0-9]+',row['research']):
-            raise ValueError('Invalid research ID')
         if not all(row[k] in ('true','false') for k in ('verified','valid')):
             raise ValueError('Expected explicit booleans')
         if int(row['amount']) <= 0 or int(row['balance']) < 0:
@@ -33,9 +31,6 @@ def build():
             lines.append('SET '+', '.join(f'{v}.{k} = {json.dumps(val)}' for k,val in props[v].items()))
         for a,edge,b in EDGES:
             lines.append(f'MERGE ({a})-[:{edge}]->({b})')
-        if row['research']:
-            lines.append(f'MERGE (t:DemoRecord {{scenario: {i}}}) SET t.id = "{row["research"]}"')
-            lines.append('MERGE (s)-[:RESEARCH_ONLY]->(t)')
         lines[-1] += ';'
     return '\n'.join(lines)+'\n\n'+(ROOT/'neo4j/decision.cypher').read_text()
 

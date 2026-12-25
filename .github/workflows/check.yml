@@ -13,8 +13,8 @@ jobs:
       - name: Validate synthetic cases and browser logic
         run: |
           python3 -m unittest discover -s tests
-          node --check docs/app.js
-          node --test tests/model.test.js
+          node --check docs/app.js && node --check docs/snapshot.js
+          node --test tests/*.test.js
           node trust-lab/run.js | diff benchmarks/states.csv -
       - name: Import twice into an isolated Neo4j container
         run: |

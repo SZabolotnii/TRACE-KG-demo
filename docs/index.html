@@ -1,46 +1,102 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TRACE-KG — Knowledge graphs for enterprise AI</title>
-<link rel="stylesheet" href="site.css"><script defer src="model.js"></script><script defer src="app.js"></script></head>
-<body id="overview">
-<header><div class="wrap row"><a class="brand" href="#overview"><svg width="38" height="40" viewBox="0 0 40 40" fill="#235bf1"><path d="M6 13L21 5 34 14 33 29 19 35 6 28Z M6 13L19 20 34 14 M19 20V35 M21 5L19 20 33 29" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="13" r="4"/><circle cx="21" cy="5" r="4"/><circle cx="34" cy="14" r="4"/><circle cx="33" cy="29" r="4"/><circle cx="19" cy="35" r="4"/><circle cx="6" cy="28" r="4"/><circle cx="19" cy="20" r="5"/></svg>TRACE-KG</a>
-<nav><a href="#overview" class="current">Overview</a><a href="#explorer">Graph Explorer</a><a href="#lab">Trust Lab</a><a href="#architecture">Architecture</a><a href="#research">Research</a></nav>
-<a class="btn gh" href="https://github.com/SZabolotnii/TRACE-KG-demo" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.5 8.3c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0C17.4 4.7 18.4 5 18.4 5c.6 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg>GitHub</a></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRACE-KG procurement graph</title>
+<meta name="claude:search" content="Portfolio demo of a procurement knowledge graph for AI agents. Visitors pick a question and a date, see the answer with its contract quote and the matching part of the graph, test a payment check, and read the evidence and limits behind the project.">
+<meta name="description" content="An interactive procurement knowledge graph in Neo4j: two ERPs and seven contract documents, answers with quotes, and a check that says when evidence is missing. By Serhii Zabolotnii.">
+<meta property="og:title" content="A procurement knowledge graph that shows its sources"><meta property="og:type" content="website">
+<meta property="og:description" content="Two ERPs and seven contract documents in one Neo4j graph. Ask it a question, see the quote behind the answer.">
+<meta property="og:url" content="https://kg.traces.solutions/"><meta property="og:image" content="https://kg.traces.solutions/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="site.css">
+</head><body>
+<header><a class="brand" href="#ask"><img src="icon.svg" alt="" width="28" height="28">TRACE-KG</a>
+<nav aria-label="Sections"><a href="#pipeline">Pipeline</a><a href="#payment">Payment check</a><a href="#lab">Trust Lab</a><a href="#evidence">Evidence</a><a href="#contact">Contact</a></nav></header>
 <main>
-<div class="wrap hero">
-<div class="intro"><div class="tag">Data engineering portfolio</div>
-<h1>Knowledge graphs<br>for <span>enterprise AI</span></h1>
-<p>Explore how TRACE-KG connects procurement, construction and political finance data to show which evidence an AI agent can trust.</p>
-<div class="actions"><a href="#explorer" class="btn primary"><svg width="20" height="20" viewBox="0 0 20 20" stroke="white" fill="none" stroke-width="1.6"><path d="M5 13L9 6M11 6L15 13M6 15H14"/><circle cx="10" cy="4" r="2.6"/><circle cx="4" cy="15" r="2.6"/><circle cx="16" cy="15" r="2.6"/></svg>Explore graph</a>
-<button id="watch"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.7"/><path d="M8 6.5L14 10 8 13.5Z" fill="currentColor" stroke="none"/></svg>Watch demo <small>3:00</small></button></div></div>
-<div class="map"><img src="network.webp" width="720" height="570" alt="Conceptual map of three connected knowledge graphs">
-<a href="#explorer" data-node="0">Procurement</a><a href="#explorer" data-node="2">AEC</a><a href="#explorer" data-node="4">POLITDATA</a></div></div>
-<div class="metrics"><div class="wrap">
-<div><strong>3</strong>Domain graphs</div><div><strong>1,000</strong>Source contracts</div><div><strong>179</strong>AEC records rebuilt</div><div><strong>512</strong>Simulated states per action</div>
-</div></div>
-<section id="explorer" class="wrap"><div class="tag">Interactive case study</div><h2>Graph Explorer</h2>
-<p>Can an agent approve a payment for completed work? Select a scenario and inspect the evidence behind each decision.</p>
-<div class="tabs" id="cases"><button>Revoked work item</button><button>Unknown supplier</button><button>Verified payment</button></div>
-<div class="panel">
-<div class="graph"><div class="toolbar"><small>Synthetic graph</small><button id="query">Show Cypher</button></div>
-<div id="diagram"><svg viewBox="0 0 600 360" aria-hidden="true"><path d="M115 180H475M115 58V298M475 58V298" stroke="#9bafc9" stroke-width="1.6" fill="none"/><path d="M115 180V298" stroke="white" stroke-width="3"/><path d="M115 180V298" stroke="#9461cc" stroke-dasharray="5 4" stroke-width="2"/></svg></div>
-<div id="code" hidden><pre></pre><a href="example.cypher" download>Download Neo4j demo script</a></div>
+<section id="ask">
+<div class="lead"><h1>A procurement knowledge graph that shows its sources</h1>
+<p>Two ERP systems and seven contract documents become one Neo4j graph. An AI agent asks it a question, gets the quote behind the price, and is told when the evidence is too weak to act on.<br><b>Built by <a href="#contact">Serhii Zabolotnii</a>.</b></p></div>
+<div class="tool">
+<div class="graph">
+<div class="bar"><span id="dateLabel">Graph as of</span><div class="seg" id="dates" role="group" aria-labelledby="dateLabel"></div></div>
+<svg id="net" viewBox="0 0 1000 700" role="img" aria-label="Procurement graph. Nodes used by the selected answer are highlighted."></svg>
+<div id="types"></div>
+<p id="node" aria-live="polite"></p>
 </div>
-<aside aria-live="polite"><small>Simulated decision</small><h3 id="verdict"></h3><div id="checks"></div><hr><b id="focusName"></b><p id="evidence"></p></aside></div>
-<p class="note">This browser demo uses local examples. Run the downloadable Cypher script in a blank Neo4j database to inspect the same relationships.</p></section>
-<section id="lab"><div class="wrap"><div class="tag">Model experiment</div><h2>Trust Lab</h2><p>How much evidence must agents share to keep every required approval and prevent unsafe ones? Change the signals to test all 512 states.</p>
-<div class="tabs" id="tasks"><button>Reserve funds</button><button>Link records</button></div>
-<div class="experiment"><div><h3>Shared evidence</h3><div id="switches"></div><button id="reset">Use minimum-cost set</button></div>
-<div aria-live="polite"><small>Unsafe approvals</small><div id="count"></div><div id="bar"></div><p id="result"></p><div id="cost"></div></div></div>
-<details><summary>How the simulation works</summary><p>Nine independent bits encode three binary entity IDs, three local permissions, validity, capacity and purpose. Each voter sees its own ID and permission plus the enabled signals. It passes every local view that occurs in a required state. All voters must pass.</p><p>Reservation requires AEC and Procurement to agree on identity, both approvals, valid evidence and adequate capacity. Linking requires three matching IDs, three approvals, valid evidence and research permission. All safe states are mandatory. Weights are illustrative. Counts measure combinations, not production error rates.</p></details>
+<div class="panel">
+<div id="questions" role="group" aria-label="Questions"></div>
+<div id="answer" aria-live="polite"></div>
+<details><summary>Show the Cypher query</summary><pre id="cypher"></pre></details>
+</div></div>
+<p class="fine">Companies and contracts are fictional. The answers were recorded from the project's own tools running on Neo4j 5; this page does not call a database. <a href="procurement.cypher" download>Download the graph</a> to run the queries yourself.</p>
+</section>
+
+<section id="pipeline" class="ink"><div>
+<h2>The hard part is deciding what is the same thing</h2>
+<p>The two ERPs spell the same supplier differently, and one leaves out the tax number. Merging too eagerly pays the wrong company; merging too little makes a contracted purchase look unapproved.</p>
+<ol id="flow"></ol>
+<table class="stack"><thead><tr><th>Record in ERP A</th><th>Compared with</th><th>Decision</th><th>Reason</th></tr></thead><tbody id="pairs"></tbody></table>
+<div class="why">
+<div><h3>An event log comes before the graph</h3><p>Facts go into an append-only log and the graph is rebuilt from it. That is how the date switch above works, and why a change to the ontology needs no data migration.</p></div>
+<div><h3>Agents call named tools</h3><p>Nine read-only tools answer the questions the ontology was designed for. The agent never writes Cypher, so each query can be reviewed and tested once.</p></div>
+<div><h3>A property graph runs it, RDF describes it</h3><p>Neo4j holds the working graph, because match methods and validity dates sit naturally on it. The ontology is also exported to OWL, SKOS and SHACL.</p></div>
+</div></div></section>
+
+<section id="payment">
+<h2>A missing fact must not approve a payment</h2>
+<p>Contract C-104 covers a milestone, the milestone uses a work item, and the work item supports a payment request. Start from a case, then change any fact.</p>
+<div class="seg" id="cases" role="group" aria-label="Cases"></div>
+<div id="chain"></div>
+<div class="verdicts" aria-live="polite">
+<div><h3>Query that checks for NULL</h3><strong id="safe"></strong><p id="safeWhy"></p></div>
+<div><h3>Query that only looks for failures</h3><strong id="naive"></strong><p id="naiveWhy"></p></div></div>
+<details><summary>Compare the two queries</summary><pre>MATCH (c:DemoContract)-[:AWARDED_TO]->(s), (c)-[:COVERS]->(m)-[:USES]->(b)-[:SUPPORTS]->(r)
+RETURN CASE
+  WHEN NOT b.valid OR r.amount > c.balance THEN 'BLOCKED'
+  WHEN b.valid IS NULL OR r.amount IS NULL OR c.balance IS NULL
+    OR coalesce(s.verified, false) = false THEN 'UNKNOWN'
+  ELSE 'ELIGIBLE' END AS decision
+
+// Only looks for failures: NOT null is null, so a missing value reaches ELSE
+RETURN CASE
+  WHEN NOT b.valid OR r.amount > c.balance THEN 'BLOCKED'
+  WHEN NOT s.verified THEN 'UNKNOWN'
+  ELSE 'ELIGIBLE' END AS decision</pre></details>
+<p class="fine">Synthetic case. A missing relationship returns no row at all, and the caller must treat that as a refusal too.</p>
+</section>
+
+<section id="lab" class="tint"><div>
+<h2>Trust Lab: what must systems tell each other?</h2>
+<p>Construction and procurement each approve from their own records. Choose what they share and see how many of the 512 possible situations would be approved when they should not be.</p>
+<div class="seg" id="tasks" role="group" aria-label="Action"></div>
+<div class="lab"><div id="switches"></div>
+<div aria-live="polite"><strong id="count"></strong><p id="result"></p><div id="meter"><i></i></div><button id="reset" type="button">Share the cheapest safe set</button></div></div>
+<details><summary>How the model works</summary><p>Nine yes/no facts give 512 situations: three record identities, three local permissions, whether evidence is current, whether funds are available, and whether research use is allowed. Each system sees its own identity and permission plus the shared signals. It approves whenever that view also occurs in a situation that must be approved, and the action needs every approval. The signal costs are illustrative. These are counts of modelled situations; they do not estimate an error rate in production.</p></details>
 </div></section>
-<section class="wrap" id="architecture"><div class="tag">Engineering decisions</div><h2>Architecture</h2><p>Three domain graphs keep their own records. A shared identity check determines which relationships an agent can use.</p>
-<details open><summary>Data pipeline and reproducibility</summary><p>In the December 2026 audit, 179 AEC records were reconstructed from 1,000 Prozorro contracts. Matching manifests checked the transformation from a shared source. An independent supplier sample is still needed to measure accuracy.</p></details>
-<details><summary>Semantic layer and entity resolution</summary><p>All 118 contracts in a control sample matched across graphs. None of the 118 supplier keys matched directly. The proposed join checks the entity type, identifier scheme and namespace before normalization. Pseudonyms require a verified mapping.</p></details>
-<details><summary>Policy enforcement and concurrent writes</summary><p>A veto blocks payment. Missing evidence triggers review. POLITDATA stays outside the financial decision. In a separate six-order simulation, two requests for 60 against a limit of 100 exceeded capacity in four orders with cached approvals and none with an atomic recheck.</p></details>
-<details><summary>Production evaluation plan</summary><p>Load identical fixtures into Neo4j and Amazon Neptune. Compare result parity, incremental updates, p50 and p95 latency, concurrent writes and recovery after partial failure. These benchmarks are planned. This site makes no live database calls.</p></details></section>
-<section class="wrap" id="research"><div class="tag">Selected work</div><h2>Research &amp; code</h2>
-<a class="paper" href="https://doi.org/10.3389/frai.2026.1981557">TRACE framework <small>Frontiers in Artificial Intelligence · 2026</small></a>
-<a class="paper" href="https://arxiv.org/abs/2609.39717">RAC preprint <small>arXiv · 2609.39717</small></a>
-<h3>Explore the implementation</h3><p class="note">The public demo includes synthetic data, a Neo4j setup and tests.</p><div class="actions" id="repos"></div></section>
-</main><footer><div class="wrap row">TRACE-KG &nbsp; / &nbsp; Engineering portfolio<a href="#overview">Back to top</a></div></footer>
-<dialog><div class="toolbar"><b>Payment walkthrough</b><button id="closeTour">Close</button></div><video controls playsinline preload="none" src="tour.mp4"></video></dialog></body></html>
+
+<section id="evidence">
+<h2>What I can show, and what I have not done yet</h2>
+<table class="stack" id="skills"><thead><tr><th>Knowledge graph work</th><th>In this project</th><th>Not yet</th></tr></thead><tbody></tbody></table>
+<h3 class="gap">Tested on real public contracts</h3>
+<p>The matching rules also ran on 700 held-out contracts from Prozorro, Ukraine's public procurement system.</p>
+<div class="figures">
+<div><strong>0 of 6,366</strong><p>pairs of different suppliers from the same region were merged by mistake. The 95% upper bound is 0.06%.</p></div>
+<div><strong>94 of 97</strong><p>merge suggestions were right when tax numbers were hidden. None was merged without a person.</p></div>
+<div><strong>1,038 of 1,038</strong><p>verdicts on contracts with amendments came out the same when replayed for a chosen date.</p></div>
+</div>
+</section>
+
+<section id="contact" class="ink"><div class="about">
+<div><h2>Serhii Zabolotnii</h2>
+<p>Data and AI researcher and engineer, Doctor of Technical Sciences, professor. I work remotely from Ukraine on ontologies, information extraction and the evaluation of AI systems.</p>
+<ul class="links"><li><a href="mailto:zabolotniua@gmail.com">zabolotniua@gmail.com</a></li><li><a href="https://www.linkedin.com/in/serhii-z-45a95432">LinkedIn</a></li><li><a href="https://github.com/SZabolotnii">GitHub</a></li><li><a href="https://szabolotnii.site">szabolotnii.site</a></li></ul></div>
+<div><h3>Where this comes from</h3>
+<p><b>Clinical documents, healthPrecision, 2018–2026.</b> Designed the solution and the evaluation method for turning medical records into structured data, with an ontology, FHIR and an annotation process built from zero. An engineering team wrote the production code.</p>
+<p><b>Supreme Court of Ukraine, 2024–2026, part-time.</b> Ran the feasibility study, co-designed the AI module for the legal positions database and built the search prototype. A development team delivered the production version.</p>
+<h3>Papers</h3>
+<ul><li><a href="https://arxiv.org/abs/2612.37956">From Open-World Ontologies to Runtime Assurance Contracts: An Event-Sourced Knowledge Graph Architecture</a>, arXiv, 2026</li>
+<li><a href="https://doi.org/10.3389/frai.2026.1981557">TRACE: A Metrologically-Grounded Engineering Framework for Trustworthy Agentic AI Systems in Operationally Critical Domains</a>, Frontiers in Artificial Intelligence, 2026</li>
+<li><a href="https://arxiv.org/abs/2609.39717">Trust Is Not a Score: Runtime Assurance Contracts for High-Risk AI Agents</a>, arXiv, 2026</li></ul></div>
+</div></section>
+</main>
+<footer><a href="https://github.com/SZabolotnii/TRACE-KG-demo">Source of this page</a><a href="https://traces.solutions">Part of traces.solutions</a></footer>
+<script src="snapshot.js"></script><script src="gate.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>

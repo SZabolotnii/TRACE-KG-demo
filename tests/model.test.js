@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {sweep} = require('../trust-lab/run.js')
-for (const link of [false,true]) test(link?'Research join':'Reservation',()=>{
+for (const link of [false,true]) test(link?'Three-system link':'Reservation',()=>{
   const rows=sweep(link)
   assert.equal(rows.length,link?32:8)
   assert.equal(rows[0].unsafe,link?60:112)

@@ -1,77 +1,85 @@
-# TRACE-KG · Knowledge graphs for enterprise AI
+# TRACE-KG · Procurement knowledge graph for AI agents
 
-**Can an agent approve a payment if the contract matches but the underlying work item was revoked?** This portfolio traces the decision from a procurement agreement to a construction milestone, then tests which facts agents must share to avoid unsafe approvals.
+An interactive portfolio by [Serhii Zabolotnii](https://szabolotnii.site). Two ERP exports and seven contract documents become one Neo4j graph. An agent asks a question, gets the quote behind the answer, and is told when the evidence is too weak to act on.
 
-[Interactive portfolio](https://szabolotnii.github.io/TRACE-KG-demo/) · [Three-minute walkthrough](docs/tour.mp4) · [Neo4j script](docs/example.cypher) · [Experiment results](benchmarks/states.csv)
+**[Open the site](https://kg.traces.solutions/)** · [Graph as a Neo4j script](docs/procurement.cypher) · [Payment case script](docs/example.cypher) · [Trust Lab results](benchmarks/states.csv)
 
-## Try it in two minutes
+## What is on the page
 
-1. Open Graph Explorer. Select **Revoked work item** and inspect BOQ-3. The design revision blocks payment even though the supplier matches.
-2. Switch to **Unknown supplier**. The work is valid, but an alias cannot establish legal identity. **Verified payment** satisfies both checks.
-3. In Trust Lab, select **Reserve funds**. Add identity equality, freshness and available capacity one at a time. Try the second action to see why two equality checks suffice to link three entities with stable identifiers.
+1. **Ask the graph.** Five questions at two dates. The answers were recorded from the tools of `procurement-kg`, a separate closed repository, running on Neo4j 5. The page shows the Cypher each tool ran.
+2. **Pipeline.** How differently spelled ERP records are matched, sent to a person or kept apart.
+3. **Payment check.** Three-valued logic: a missing fact must give `UNKNOWN`, never `ELIGIBLE`.
+4. **Trust Lab.** Which signals two or three systems must share so that no unsafe action is approved.
 
-The static site runs locally in the browser. It never connects to production systems or submits a payment. All identifiers and relationships in the downloadable examples are synthetic. Aggregate audit figures on the site describe a separate historical sample.
+All companies, contracts and identifiers are fictional. The page is static and calls no database, model or production system.
 
-## Data model
+## Procurement graph
+
+```mermaid
+graph LR
+ PO[PurchaseOrderLine] -->|ORDERED_FROM| R[SupplierRecord]
+ R -->|RESOLVED_TO| S[Supplier]
+ C[Contract] -->|WITH_SUPPLIER| S
+ C -->|HAS_PRICE| P[PriceTerm]
+ C -->|HAS_CLAUSE| L[Clause]
+ P -->|FOR_MATERIAL| M[Material]
+ PO -->|FOR_MATERIAL| M
+ P -->|EXTRACTED_FROM| D[Document]
+ L -->|EXTRACTED_FROM| D
+```
+
+Load [docs/procurement.cypher](docs/procurement.cypher) into an empty Neo4j 5 database to run the queries shown on the page. Set `$mid` to `'MAT-001'` and `$d` to `'2026-12-14'` for the first question.
+
+[export_snapshot.py](pipelines/export_snapshot.py) records the graph and answers and needs the closed repository. [layout.mjs](pipelines/layout.mjs) then fixes the node positions.
+
+## Payment case
 
 ```mermaid
 graph LR
  C[Contract] -->|AWARDED_TO| S[Supplier]
  C -->|COVERS| M[Milestone]
- M -->|USES| B[Versioned work item]
+ M -->|USES| B[Work item]
  B -->|SUPPORTS| R[Reservation]
- S -. RESEARCH_ONLY .-> T[Research record]
 ```
 
-Procurement owns contracts and supplier identities. AEC owns the work schedule and bill of quantities. POLITDATA supplies a separate analytical relationship. The payment query has no dependency on political finance records. Each scenario is a separate snapshot.
+The Python pipeline validates [three input rows](data/cases.csv) and generates [docs/example.cypher](docs/example.cypher). A missing path returns no row and must never be treated as an approval.
 
-## Reproduce the demo
+## Run it
 
-Use Python 3.10+, Node.js 20+ and, for the database exercise, Docker Compose v2. Run from the repository root.
+Python 3.10+, Node.js 20+ and, for the database checks, Docker Compose v2.
 
 ```sh
 python3 pipelines/build.py
 python3 -m unittest discover -s tests
-node --test tests/model.test.js
+node --test tests/*.test.js
 node trust-lab/run.js
 python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
-
-Open http://127.0.0.1:8080 in your browser. The Python pipeline validates [three input rows](data/cases.csv) and regenerates the downloadable Cypher fixture. The browser uses the same three illustrative cases. Changing the CSV alone does not update the UI.
-
-### Local Neo4j sandbox
 
 ```sh
 export GRAPH_PASSWORD="$(openssl rand -hex 20)"
 sh neo4j/check.sh
 ```
 
-The script starts Neo4j Community on loopback, loads the fixture twice and checks for one BLOCKED, one UNKNOWN and one ELIGIBLE decision on each run. In [Neo4j Browser](http://localhost:7474) use the neo4j account and the generated password. Run the following graph query.
+The second block starts Neo4j on loopback, loads the payment case twice, checks for one BLOCKED, one UNKNOWN and one ELIGIBLE decision, and compares the page's logic with Neo4j on all 18 combinations of true, false and NULL. Run `docker compose down -v` to remove the database.
 
-```cypher
-MATCH p=(c:DemoContract {scenario: 2})-[*1..3]->(n)
-RETURN p
-```
-
-Use a dedicated disposable database. Run `docker compose down -v` to remove the demo and its local volumes. Recreate the sandbox after changing fixtures. The query assumes complete links. A missing path returns no row and must never be treated as an approval.
-
-## Why the local votes matter
-
-Each voter observes its own identifier and local permission plus a selected subset of shared signals. A vote passes if that view occurs in any mandatory state. Unanimity grants the action. The experiment enumerates nine binary variables and every subset of the allowed signals.
+## Trust Lab
 
 | Action | States | Required | Unsafe without exchange | Unsafe at minimum cost | Feasible sets |
 |---|---:|---:|---:|---:|---:|
 | Reserve | 512 | 16 | 112 | 0 | 1 of 8 |
 | Link | 512 | 4 | 60 | 0 | 4 of 32 |
 
-These are counts of possible states under explicit assumptions. They do not estimate a production failure rate. The [browser model](docs/model.js) and [CLI](trust-lab/run.js) share the same implementation. The concurrency test separately enumerates six schedules of two reservations of 60 against a balance of 100.
+Each voter sees its own identifier and local permission plus the shared signals. It passes if that view occurs in any mandatory state, and the action needs every vote. These are counts of possible states under explicit assumptions, not a production failure rate. The [browser model](docs/model.js) and the [command line](trust-lab/run.js) share one implementation.
 
-## Scope and research
+## Limits
 
-The [semantic vocabulary](ontology/demo.ttl) describes the demo. The [Neptune evaluation plan](neptune/README.md) describes a future comparison. No live cloud database, language model or throughput benchmark is needed to run this release.
+This is a personal project. There is no commercial graph in production, no load test and no run on Amazon Neptune; the [comparison plan](neptune/README.md) describes what that would take.
 
-- [TRACE · Frontiers in Artificial Intelligence](https://doi.org/10.3389/frai.2026.1981557)
-- [RAC · preprint](https://arxiv.org/abs/2609.39717)
-- [GitHub profile](https://github.com/SZabolotnii)
+## Papers
 
-The bundled Inter fonts are distributed under the [SIL Open Font License](docs/OFL.txt).
+- [From Open-World Ontologies to Runtime Assurance Contracts](https://arxiv.org/abs/2612.37956), arXiv, 2026
+- [TRACE](https://doi.org/10.3389/frai.2026.1981557), Frontiers in Artificial Intelligence, 2026
+- [Trust Is Not a Score](https://arxiv.org/abs/2609.39717), arXiv, 2026
+
+IBM Plex fonts are distributed under the [SIL Open Font License](docs/fonts/OFL.txt).
