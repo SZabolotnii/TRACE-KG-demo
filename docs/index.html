@@ -3,19 +3,19 @@
 <script>// Links to sections of the procurement page from the time when it was the home page
 if (/^#(ask|pipeline|payment|lab|evidence)$/.test(location.hash)) location.replace('procurement/' + location.hash)</script>
 <title>TRACE-KG knowledge graph demos</title>
-<meta name="claude:search" content="Entry page for Serhii Zabolotnii's knowledge graph demos. It leads to a procurement graph built from ERP records and contracts, and to a graph of FDA laboratory procedures that lists what to check when one changes.">
-<meta name="description" content="Two interactive knowledge graph demos by Serhii Zabolotnii: procurement contracts and laboratory procedures. Every answer comes with the text behind it.">
+<meta name="claude:search" content="Entry page for Serhii Zabolotnii's knowledge graph demos. It leads to a procurement graph built from ERP records and contracts, to a graph of FDA laboratory procedures that lists what to check when one changes, and to a test of a language model that matches purchase lines to a device catalog.">
+<meta name="description" content="Three interactive demos by Serhii Zabolotnii: procurement contracts, laboratory procedures and a medical device catalog. Every answer comes with the text behind it.">
 <meta property="og:title" content="Knowledge graphs that show their sources"><meta property="og:type" content="website">
-<meta property="og:description" content="Two interactive demos: procurement contracts and laboratory procedures. Every answer comes with the text behind it.">
+<meta property="og:description" content="Three interactive demos: procurement contracts, laboratory procedures and a medical device catalog. Every answer comes with the text behind it.">
 <meta property="og:url" content="https://kg.traces.solutions/"><meta property="og:image" content="https://kg.traces.solutions/media/og-home.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg"><link rel="stylesheet" href="site.css">
 </head><body>
 <header><a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">TRACE-KG</a>
-<nav aria-label="Demos"><a href="procurement/">Procurement</a><a href="sop/">Procedures</a><a href="#contact">Contact</a></nav></header>
+<nav aria-label="Demos"><a href="procurement/">Procurement</a><a href="sop/">Procedures</a><a href="catalog/">Catalog</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section id="ask">
 <div class="lead"><h1>Knowledge graphs that show their sources</h1>
-<p>Each demo turns documents into a graph that an AI agent can question. The answer comes with the text behind it.<br><b>Built by <a href="#contact">Serhii Zabolotnii</a>.</b></p></div>
+<p>Two demos turn documents into a graph that an AI agent can question. The third matches purchase lines to a public catalog. Each shows the text behind its answer.<br><b>Built by <a href="#contact">Serhii Zabolotnii</a>.</b></p></div>
 <div class="projects">
 <article><a class="pic" href="procurement/" tabindex="-1" aria-hidden="true"><img src="media/procurement.png" alt="" width="1000" height="700"></a>
 <div class="text"><h2><a href="procurement/">Procurement contracts</a></h2>
@@ -25,6 +25,10 @@ if (/^#(ask|pipeline|payment|lab|evidence)$/.test(location.hash)) location.repla
 <div class="text"><h2><a href="sop/">Laboratory procedures</a></h2>
 <p>Ten public procedures of the FDA's laboratory manual. When one of them changes, the graph lists the places in the others that cite it.</p></div>
 <ul><li><a href="sop/#top">Pick a procedure and see what to check</a></li><li><a href="sop/#video">Watch the one-minute video</a></li><li><a href="sop/#results">Compare the graph with plain text search</a></li></ul></article>
+<article class="wide"><a class="pic" href="catalog/" tabindex="-1" aria-hidden="true"><img src="media/catalog.jpg" alt="" width="1000" height="700"></a>
+<div class="body"><div class="text"><h2><a href="catalog/">Medical device catalog</a></h2>
+<p>Rules and a language model match short purchase lines to 16,594 public FDA records. The model improved the matching, and the release check still stopped this version. The page shows why.</p></div>
+<ul><li><a href="catalog/#top">Pick a line and compare the rules with the model</a></li><li><a href="catalog/#results">See where the model helped and where it did not</a></li><li><a href="catalog/#check">Read what stopped the release</a></li></ul></div></article>
 </div></section>
 <section id="contact" class="ink">
 <h2>Serhii Zabolotnii</h2>

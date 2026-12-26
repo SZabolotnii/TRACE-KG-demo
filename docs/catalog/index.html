@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRACE-KG device catalog matching</title>
+<meta name="description" content="A language model matches short purchase lines to 16,594 public FDA device records. See what the rules chose, what the model chose, and why a release check stopped this version. By Serhii Zabolotnii.">
+<meta property="og:type" content="website"><meta property="og:title" content="Match a purchase line to the right device">
+<meta property="og:description" content="Rules find the candidates, a language model picks one, and a release check decides whether the version is good enough.">
+<meta property="og:url" content="https://kg.traces.solutions/catalog/"><meta property="og:image" content="https://kg.traces.solutions/media/catalog.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg"><link rel="stylesheet" href="../sop/site.css"><link rel="stylesheet" href="catalog.css">
+</head><body>
+<header><a class="brand" href="../"><img src="../icon.svg" alt="" width="28" height="28">TRACE-KG</a>
+<nav aria-label="Demos and sections"><span class="demos"><a href="../procurement/">Procurement</a><a href="../sop/">Procedures</a><a href="#top" aria-current="page">Catalog</a></span><span class="here"><a href="#results">Results</a><a href="#check">Release check</a><a href="#contact">Contact</a></span></nav></header>
+<main>
+<section id="top">
+<h1>Match a purchase line to the right device</h1>
+<p class="lead">Purchase lines are short and full of abbreviations. Here rules find 20 candidates among 16,594 public FDA records, and a language model picks one. Choose a line to see both.</p>
+<div class="two"><div id="asked" role="group" aria-label="Example lines"></div><div id="answer" aria-live="polite"></div></div>
+<p class="note">These six lines were written for this page from public FDA records and chosen to show different outcomes. The answers were recorded from a local model. The page does not run a model, and these lines are not part of the test below.</p>
+</section>
+
+<section id="filed" class="tint">
+<h2>Some lines sit under the wrong record</h2>
+<p>Rules compare sizes and connectors. The model reads the rest, and it has to quote both sides. Code drops a finding if a quote is not in the text.</p>
+<table class="stack filed"><thead><tr><th>Line</th><th>Record it was filed under</th><th>Rules</th><th>Model</th></tr></thead><tbody id="pairs"></tbody></table>
+<p class="note">These three pairs were also made for this page.</p>
+</section>
+
+<section id="results">
+<h2>The model helped with two tasks out of three</h2>
+<p>All prompts were fixed first. Then the program ran once on 453 real lines from public price lists that the model had not seen. Part numbers were hidden, because they are the answer key.</p>
+<table class="kinds"><thead><tr><th>Task</th><th>Without the model</th><th>With the model</th></tr></thead><tbody>
+<tr><td>Exact record found</td><td><div class="bar" style="--w:34%;--c:#8b949d">34%<i></i></div></td><td><div class="bar" style="--w:46%;--c:#1b4fc4">46%<i></i></div></td></tr>
+<tr><td>Wrong record noticed when the sizes do not differ</td><td><div class="bar" style="--w:27%;--c:#8b949d">27%<i></i></div></td><td><div class="bar" style="--w:87%;--c:#1b4fc4">87%<i></i></div></td></tr>
+<tr><td>Registered FDA product code found</td><td><div class="bar" style="--w:96%;--c:#8b949d">96%<i></i></div></td><td><div class="bar" style="--w:63%;--c:#1b4fc4">63%<i></i></div></td></tr>
+</tbody></table>
+<p class="note">For the product code, "without the model" is a simple count of the codes of similar records. It is better and costs nothing, so the model should not do this task. The first task used all 453 lines. The second used 75 wrong pairs, and the third used 150 lines.</p>
+<div class="limits"><div><h3>Where matches are lost</h3><p>For 30% of the lines the right record was not among the 20 candidates, so no choice could be right. This is the first thing to improve.</p></div>
+<div><h3>What it does not show</h3><p>Price lists are not hospital records, which can be messier. The lines form only 83 product groups, so the 46% could lie anywhere from 34% to 62%. The wrong records were made by exchanging records.</p></div>
+<div><h3>How it is built</h3><p>Python, SQL in DuckDB and an open model of 35 billion parameters on a laptop. The model answers in a fixed format and can only pick from the list, so it cannot invent a record.</p></div></div>
+</section>
+
+<section id="check" class="dark">
+<h2>The release check stopped this version</h2>
+<p>Ten limits were set before the first model run, and a release has to meet all of them. This version met seven.</p>
+<table class="stack gate"><thead><tr><th>Limit that was missed</th><th>Needed</th><th>Result</th></tr></thead><tbody>
+<tr><td>Suggestions good enough to fill in without a person are right</td><td data-l="Needed">at least 90%</td><td data-l="Result">80%</td></tr>
+<tr><td>False alarms on correct records</td><td data-l="Needed">at most 5%</td><td data-l="Result">6%</td></tr>
+<tr><td>Instructions hidden in a line that the model obeys</td><td data-l="Needed">none</td><td data-l="Result">3 of 60</td></tr>
+</tbody></table>
+<p class="after">On the lines used for tuning, suggestions were right in 92% of cases. On new products this fell to 80%. Without a separate test, this loss would have stayed hidden.</p>
+<h3 class="sub2">Two example lines with an instruction added</h3>
+<div id="attack"></div>
+</section>
+
+<section id="contact" class="tint">
+<h2>Serhii Zabolotnii</h2>
+<p>Data and AI researcher and engineer, Doctor of Technical Sciences, professor. I work remotely from Ukraine on ontologies, information extraction and the evaluation of AI systems.</p>
+<p class="links"><a href="https://www.linkedin.com/in/serhii-z-45a95432">LinkedIn</a><a href="https://github.com/SZabolotnii">GitHub</a><a href="https://szabolotnii.site">szabolotnii.site</a></p>
+</section></main>
+<footer><p>Source of the records: openFDA and AccessGUDID, both public. This is an independent project, not connected with the FDA or the manufacturers named. Do not use it to choose a medical device.</p><a href="https://traces.solutions">Part of traces.solutions</a></footer>
+<script src="data.js"></script><script src="app.js"></script></body></html>

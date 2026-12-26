@@ -2,7 +2,7 @@
 
 An interactive portfolio by [Serhii Zabolotnii](https://szabolotnii.site). Two ERP exports and seven contract documents become one Neo4j graph. An agent asks a question, gets the quote behind the answer, and is told when the evidence is too weak to act on.
 
-**[Open the site](https://kg.traces.solutions/)** · [Procurement demo](https://kg.traces.solutions/procurement/) · [Procedures demo](https://kg.traces.solutions/sop/) · [Graph as a Neo4j script](docs/procurement.cypher) · [Payment case script](docs/example.cypher) · [Trust Lab results](benchmarks/states.csv)
+**[Open the site](https://kg.traces.solutions/)** · [Procurement demo](https://kg.traces.solutions/procurement/) · [Procedures demo](https://kg.traces.solutions/sop/) · [Catalog demo](https://kg.traces.solutions/catalog/) · [Graph as a Neo4j script](docs/procurement.cypher) · [Payment case script](docs/example.cypher) · [Trust Lab results](benchmarks/states.csv)
 
 ## What is on the procurement page
 
@@ -12,6 +12,8 @@ An interactive portfolio by [Serhii Zabolotnii](https://szabolotnii.site). Two E
 4. **Trust Lab.** Which signals two or three systems must share so that no unsafe action is approved.
 
 A second page, **[Procedures](https://kg.traces.solutions/sop/)**, shows a graph of ten public FDA laboratory procedures: which places to check when one procedure changes, recorded answers with quoted provisions, and a comparison with plain text search. Its source is in [docs/sop](docs/sop).
+
+A third page, **[Catalog](https://kg.traces.solutions/catalog/)**, is not a graph. It shows how rules and a language model match purchase lines to public FDA device records, one scored test on held-out lines, and the release check that stopped this version. The example lines were written for the page and the answers are recorded. Its source is in [docs/catalog](docs/catalog).
 
 On the procurement page, all companies, contracts and identifiers are fictional. The page is static and calls no database, model or production system.
 
