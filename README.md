@@ -2,9 +2,9 @@
 
 An interactive portfolio by [Serhii Zabolotnii](https://szabolotnii.site). Two ERP exports and seven contract documents become one Neo4j graph. An agent asks a question, gets the quote behind the answer, and is told when the evidence is too weak to act on.
 
-**[Open the site](https://kg.traces.solutions/)** · [Graph as a Neo4j script](docs/procurement.cypher) · [Payment case script](docs/example.cypher) · [Trust Lab results](benchmarks/states.csv)
+**[Open the site](https://kg.traces.solutions/)** · [Procurement demo](https://kg.traces.solutions/procurement/) · [Procedures demo](https://kg.traces.solutions/sop/) · [Graph as a Neo4j script](docs/procurement.cypher) · [Payment case script](docs/example.cypher) · [Trust Lab results](benchmarks/states.csv)
 
-## What is on the page
+## What is on the procurement page
 
 1. **Ask the graph.** Five questions at two dates. The answers were recorded from the tools of `procurement-kg`, a separate closed repository, running on Neo4j 5. The page shows the Cypher each tool ran.
 2. **Pipeline.** How differently spelled ERP records are matched, sent to a person or kept apart.
