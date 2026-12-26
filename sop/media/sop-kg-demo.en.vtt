@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.400
+A quality system is a set of documents that cite each other.
+
+00:00:05.400 --> 00:00:10.400
+These ten are real procedures from the FDA’s laboratory manual.
+
+00:00:10.400 --> 00:00:15.600
+When one changes, someone has to find every place that cites it.
+
+00:00:15.600 --> 00:00:21.200
+This 2019 procedure cites document 4.12 as “Preventive Action”.
+
+00:00:21.200 --> 00:00:26.800
+In the 2024 revision, its title is “Risk Assessment and Improvement”.
+
+00:00:26.800 --> 00:00:32.400
+A graph query found three such citations, without a language model.
+
+00:00:32.400 --> 00:00:38.000
+Now ask the agent: if procedure 4.9 changes, what needs a check?
+
+00:00:38.000 --> 00:00:44.400
+It names four procedures and the provisions behind the answer.
+
+00:00:44.400 --> 00:00:50.400
+If the text is not in the graph, the agent gives no answer.
+
+00:00:50.400 --> 00:00:57.400
+Right out of 32: graph 23, keyword search 20. Not proof of a difference.
+
+00:00:57.400 --> 00:01:02.600
+Try the demo and check every quote yourself.

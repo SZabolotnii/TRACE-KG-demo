@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRACE-KG procedures graph</title>
+<meta name="description" content="Ten public FDA laboratory procedures as a knowledge graph. Pick a procedure and see which others cite it, read answers with quoted provisions, and compare the graph with plain text search. By Serhii Zabolotnii.">
+<meta property="og:type" content="website"><meta property="og:title" content="Change one procedure. See which others to check.">
+<meta property="og:description" content="Ten public FDA laboratory procedures as a knowledge graph, with quoted provisions behind every answer.">
+<meta property="og:url" content="https://kg.traces.solutions/sop/"><meta property="og:image" content="https://kg.traces.solutions/sop/media/poster.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="site.css">
+</head><body>
+<header><a class="brand" href="../"><img src="icon.svg" alt="" width="28" height="28">TRACE-KG</a>
+<nav aria-label="Demos and sections"><a href="../">Procurement</a><a href="#top" aria-current="page">Procedures</a><a href="#video">Video</a><a href="#answers">Answers</a><a href="#results">Results</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="top">
+<h1>Change one procedure. See which others to check.</h1>
+<p class="lead">These are ten public procedures of the FDA's laboratory manual, turned into a knowledge graph. Pick one, and the graph lists the places that cite it.</p>
+<div class="tool"><div class="map"><svg id="map" role="group" aria-label="Map of ten procedures and the citations between them"></svg>
+<p class="key"><span class="red">Cited under an old title</span><span>Other citation</span></p></div>
+<div class="panel" id="panel" aria-live="polite"></div></div>
+</section>
+
+<section id="video" class="dark">
+<h2>The demo in one minute</h2>
+<video controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080">
+<source src="media/sop-kg-demo.mp4" type="video/mp4">
+<track kind="subtitles" src="media/sop-kg-demo.en.vtt" srclang="en" label="English" default>
+<track kind="subtitles" src="media/sop-kg-demo.uk.vtt" srclang="uk" label="Українська"></video>
+<p class="note">No speech, only music. Subtitles are in English and Ukrainian.</p>
+</section>
+
+<section id="titles">
+<h2>Three citations use a title the document no longer has</h2>
+<p>A plain query found them by comparing the title written in the citation with the title of the cited document. No language model took part. Each page number opens the FDA's own PDF.</p>
+<table class="stack"><thead><tr><th>Where</th><th>Title in the citation</th><th>Title of the document now</th></tr></thead><tbody id="old"></tbody></table>
+</section>
+
+<section id="answers" class="tint">
+<h2>Answers come with the provisions behind them</h2>
+<p>An agent built with LangGraph picks typed queries and writes the answer. A check in code then confirms that every provision and number it names is in the evidence. If the check fails twice, the agent gives no answer.</p>
+<div class="two"><div id="asked" role="group" aria-label="Recorded questions"></div><div id="answer" aria-live="polite"></div></div>
+<p class="note">These answers were recorded from a local model during evaluation, and one of them is a miss. This page does not run a model.</p>
+</section>
+
+<section id="date">
+<h2>The same section on two dates</h2>
+<p>On 2 February 2026 a new text of 21 CFR Part 820, the FDA's quality rules for medical devices, came into force. The graph keeps both texts with their dates, so a question about 2025 gets the 2025 text.</p>
+<div class="pick"><label>Section <select id="law"></select></label><label>Date <input id="day" type="date" min="2024-10-15" max="2026-12-26" value="2025-12-01"></label></div>
+<div id="text" aria-live="polite"></div>
+<p class="note">The procedures in this set follow ISO/IEC 17025 and never cite Part 820. The graph holds seven suggested links between the two by topic, and a person has to confirm them.</p>
+</section>
+
+<section id="results" class="tint">
+<h2>The graph was ahead, but the test is too small to prove it</h2>
+<p>Both systems used the same local model, answer prompt and check, and answered 32 held-out questions once. The baseline found text by keywords.</p>
+<div class="score" id="score"></div>
+<table class="kinds"><thead><tr><th>Question type</th><th>Graph</th><th>Text search</th></tr></thead><tbody id="kinds"></tbody></table>
+<div class="limits"><div><h3>What this shows</h3><p>The graph did better on duties and on links between documents. Text search did better on single passages and on the regulation. A useful system needs both.</p></div>
+<div><h3>What it does not show</h3><p>A difference of three answers can be chance (McNemar p = 0.63). One person prepared the questions, the expected answers and the code, and the baseline had no vector search. This is a prototype.</p></div>
+<div><h3>How it is built</h3><p>Rules parse the PDFs into <span id="provisions"></span> provisions. An append-only event log feeds Neo4j. The same graph is exported to RDF, checked with SHACL and queried with SPARQL.</p></div></div>
+</section>
+
+<section id="contact" class="dark">
+<h2>Serhii Zabolotnii</h2>
+<p>Data and AI researcher and engineer, Doctor of Technical Sciences, professor. I work remotely from Ukraine on ontologies, information extraction and the evaluation of AI systems.</p>
+<p class="links"><a href="https://www.linkedin.com/in/serhii-z-45a95432">LinkedIn</a><a href="https://github.com/SZabolotnii">GitHub</a><a href="https://szabolotnii.site">szabolotnii.site</a><a href="../">Procurement graph demo</a></p>
+</section></main>
+<footer><p>Sources: FDA ORA Laboratory Manual and eCFR, both public. This is an independent project, not connected with the FDA. The copies may be older than the versions in force today.</p><a href="https://traces.solutions">Part of traces.solutions</a></footer>
+<script src="data.js"></script><script src="app.js"></script></body></html>
