@@ -11,7 +11,9 @@ An interactive portfolio by [Serhii Zabolotnii](https://szabolotnii.site). Two E
 3. **Payment check.** Three-valued logic: a missing fact must give `UNKNOWN`, never `ELIGIBLE`.
 4. **Trust Lab.** Which signals two or three systems must share so that no unsafe action is approved.
 
-All companies, contracts and identifiers are fictional. The page is static and calls no database, model or production system.
+A second page, **[Procedures](https://kg.traces.solutions/sop/)**, shows a graph of ten public FDA laboratory procedures: which places to check when one procedure changes, recorded answers with quoted provisions, and a comparison with plain text search. Its source is in [docs/sop](docs/sop).
+
+On the procurement page, all companies, contracts and identifiers are fictional. The page is static and calls no database, model or production system.
 
 ## Procurement graph
 
