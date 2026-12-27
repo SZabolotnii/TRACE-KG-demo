@@ -113,7 +113,7 @@ rows($('#skills tbody'), ['', 'In this project', 'Not yet'], [
   ['Neo4j and Amazon Neptune', 'Neo4j 5, run locally and on AuraDB, with the queries shown on this page.', 'Neptune: only a <a href="https://github.com/SZabolotnii/TRACE-KG-demo/blob/main/neptune/README.md">comparison plan</a>'],
   ['Structured and unstructured data', 'Two ERP schemas joined with contracts and an amendment. Each extracted term keeps its quote.', 'The extractor here is rule-based; the LLM version has only been tested with mock replies'],
   ['Data pipelines for AI agents', 'Repeatable loading, rebuild for any past date, tools over MCP, a verdict on every answer.', 'No streaming load from a live ERP'],
-  ['Production readiness', '195 automated tests, run together with a Neo4j container.', 'My own project: no commercial graph in production and no load test']])
+  ['Production readiness', '302 automated tests, run together with a Neo4j container.', 'My own project: no commercial graph in production and no load test']])
 
 // Payment check
 const TRI = [['true', true], ['false', false], ['not recorded', null]]
