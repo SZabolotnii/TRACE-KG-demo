@@ -78,9 +78,9 @@ RETURN CASE
 <h3 class="gap">Tested on real public contracts</h3>
 <p>The matching rules also ran on 700 held-out contracts from Prozorro, Ukraine's public procurement system.</p>
 <div class="figures">
-<div><strong>0 of 6,366</strong><p>pairs of different suppliers from the same region were merged by mistake. The 95% upper bound is 0.06%.</p></div>
+<div><strong>0 of 6,366</strong><p>pairs of different suppliers from the same region were merged. Different tax numbers always block a merge, so this checks the rule, not the name matching.</p></div>
 <div><strong>94 of 97</strong><p>merge suggestions were right when tax numbers were hidden. None was merged without a person.</p></div>
-<div><strong>1,038 of 1,038</strong><p>verdicts on contracts with amendments came out the same when replayed for a chosen date.</p></div>
+<div><strong>1,038 of 1,038</strong><p>checks gave the same contract state as the source data: signed or not, and how many amendments. They cover 346 amended contracts on three dates each.</p></div>
 </div>
 </section>
 
